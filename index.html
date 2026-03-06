@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGear Indonesia | Toko Gadget Favorit Anda</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --primary-color: #00AA5B; /* Warna Hijau Marketplace */
+            --price-color: #FA591D; /* Warna Oranye untuk Harga */
+            --bg-color: #F3F4F5;
+            --text-color: #31353B;
+            --secondary-text-color: #6D7588;
+            --card-shadow: 0 1px 6px rgba(49, 53, 59, 0.12);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #ffffff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        /* PRODUCT GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        /* PRODUCT CARD */
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Placeholder image style - GUARANTEED TO WORK */
+        .product-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 10px 0;
+            /* Limit to 2 lines */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--price-color);
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--secondary-text-color);
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        /* ORDER FORM SECTION */
+        .order-form-section {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box; /* Important for padding */
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #008f4d;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #ffffff;
+            padding: 30px;
+            text-align: center;
+            color: var(--secondary-text-color);
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            .product-image-placeholder {
+                height: 150px;
+            }
+            .order-form-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">TechGear</a>
+        <ul class="nav-links">
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#pesan">Pesan Sekarang</a></li>
+        </ul>
+    </header>
+
+    <div class="container">
+
+        <h2 id="produk" class="section-title">Katalog Produk Terbaru</h2>
+        
+        <div class="product-grid">
+
+            <a href="#pesan" class="product-card">
+                <div class="product-image-placeholder">HEADPHONE</div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-name">SonicBoom Wireless Headphone Noise Cancelling</h3>
+                        <p class="product-desc">Suara bass bertenaga dengan teknologi peredam bising terbaik.</p>
+                    </div>
+                    <p class="product-price">Rp 1.499.000</p>
+                </div>
+            </a>
+
+            <a href="#pesan" class="product-card">
+                <div class="product-image-placeholder">SMARTWATCH</div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-name">FitLife Watch Pro Series 7 - Health Tracker</h3>
+                        <p class="product-desc">Monitor detak jantung, tidur, dan aktivitas olahraga Anda.</p>
+                    </div>
+                    <p class="product-price">Rp 2.199.000</p>
+                </div>
+            </a>
+
+            <a href="#pesan" class="product-card">
+                <div class="product-image-placeholder">KEYBOARD</div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-name">MechType Mechanical Gaming Keyboard RGB</h3>
+                        <p class="product-desc">Switch mekanis responsif dengan lampu RGB yang dapat disesuaikan.</p>
+                    </div>
+                    <p class="product-price">Rp 850.000</p>
+                </div>
+            </a>
+
+            <a href="#pesan" class="product-card">
+                <div class="product-image-placeholder">LAPTOP SLEEVE</div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-name">GuardCase 13-14 inch Laptop Sleeve Water Resistant</h3>
+                        <p class="product-desc">Perlindungan ekstra untuk laptop Anda dari goresan dan air.</p>
+                    </div>
+                    <p class="product-price">Rp 250.000</p>
+                </div>
+            </a>
+
+            <a href="#pesan" class="product-card">
+                <div class="product-image-placeholder">POWERBANK</div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-name">PowerCharge 20000mAh Ultra Fast Charging</h3>
+                        <p class="product-desc">Isi daya perangkat Anda dengan cepat di mana saja.</p>
+                    </div>
+                    <p class="product-price">Rp 499.000</p>
+                </div>
+            </a>
+
+            <a href="#pesan" class="product-card">
+                <div class="product-image-placeholder">BLUETOOTH MOUSE</div>
+                <div class="product-info">
+                    <div>
+                        <h3 class="product-name">SilentClick Wireless Mouse Bluetooth</h3>
+                        <p class="product-desc">Mouse ergonomis tanpa suara, ideal untuk bekerja di mana saja.</p>
+                    </div>
+                    <p class="product-price">Rp 199.000</p>
+                </div>
+            </a>
+
+        </div> <div id="pesan" class="order-form-section">
+            <h2 class="section-title">Form Pemesanan Sederhana</h2>
+            <form>
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input type="email" id="email" name="email" placeholder="Masukkan alamat email Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="produk-pilihan">Pilih Produk</label>
+                    <select id="produk-pilihan" name="produk-pilihan" required>
+                        <option value="">-- Pilih Produk --</option>
+                        <option value="headphone">SonicBoom Wireless Headphone</option>
+                        <option value="smartwatch">FitLife Watch Pro Series 7</option>
+                        <option value="keyboard">MechType Mechanical Keyboard RGB</option>
+                        <option value="sleeve">GuardCase Laptop Sleeve</option>
+                        <option value="powerbank">PowerCharge 20000mAh Powerbank</option>
+                        <option value="mouse">SilentClick Wireless Mouse</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jumlah">Jumlah</label>
+                    <input type="number" id="jumlah" name="jumlah" min="1" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamat">Alamat Pengiriman Lengkap</label>
+                    <textarea id="alamat" name="alamat" rows="4" placeholder="Masukkan alamat lengkap (Jalan, No. Rumah, RT/RW, Kecamatan, Kota/Kabupaten, Provinsi, Kode Pos)" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="catatan">Catatan (Opsional)</label>
+                    <textarea id="catatan" name="catatan" rows="2" placeholder="Contoh: Warna Hitam, Ukuran M, dll."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Beli Sekarang</button>
+            </form>
+        </div>
+
+    </div> <footer>
+        <p>&copy; 2026 TechGear Indonesia. All rights reserved.</p>
+        <p>Demo Website Toko Online Sederhana.</p>
+    </footer>
+
+</body>
+</html>
+
